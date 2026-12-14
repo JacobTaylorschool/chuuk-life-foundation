@@ -3,41 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A student-led supply and hygiene kit project for Chuuk.">
 <title>Chuuk Life Foundation</title>
-<link rel="stylesheet" href="main.css">
+<link rel="stylesheet" href="scratch.css">
 </head>
 <body id="top">
-<header class="shell bar">
-  <a class="brand" href="./" aria-current="page">Chuuk Life Foundation</a>
-  <nav aria-label="Main navigation"><a href="scratch.html">Explore Chuuk</a><a href="#mission">Mission</a><a href="#kits">Supply kits</a><a href="founder.html">About the founder</a><a href="resume.html">Résumé</a></nav>
-</header>
+<div class="scratch-bar">
+  <a href="#top"><strong>Chuuk Life Foundation</strong></a>
+  <nav aria-label="Main navigation"><a href="#mission">Mission</a><a href="#kits">Supply kits</a><a href="#video">Video</a><a href="#tableau">Tableau</a><a href="founder.html">About the founder</a><a href="resume.html">Résumé</a><a href="planner.html">Kit planner</a><a href="jokes.html">Joke generator</a></nav>
+</div>
 <main>
-<section class="hero">
-  <div class="hero-copy">
-    <p class="label">Chuuk · Federated States of Micronesia</p>
-    <h1>Everyday essentials for families in Chuuk.</h1>
-    <p>A student-led project providing hygiene kits and essential supplies for island communities.</p>
-    <a class="button" href="#kits">See what goes in a kit</a>
-  </div>
-  <figure><img src="https://upload.wikimedia.org/wikipedia/commons/d/d6/Faichuk_islands_aerial_view.jpg" alt="Aerial view of the Faichuk islands in Chuuk Lagoon"><figcaption>Faichuk islands · <a href="https://commons.wikimedia.org/wiki/File:Faichuk_islands_aerial_view.jpg">Matt Kieffer</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></figcaption></figure>
-</section>
-<section id="mission" class="shell pair">
+<div class="intro">
+  <div><p class="eyebrow">Federated States of Micronesia</p><h1>What is Chuuk?</h1><p>Chuuk is one of four states in the Federated States of Micronesia, in the western Pacific. It includes the islands of Chuuk Lagoon and outlying atolls. I got to know families there while serving as a missionary. Those relationships inspired Chuuk Life Foundation and its work putting together kits with everyday essentials like soap, toothbrushes, and shampoo.</p><a class="pill" href="#kits">See the kit checklist</a></div>
+  <figure>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Chuuk_Islands_from_ISS.jpg" alt="The Chuuk Islands and their surrounding reef as seen from the International Space Station" width="3032" height="2008">
+    <figcaption><a href="https://commons.wikimedia.org/wiki/File:Chuuk_Islands_from_ISS.jpg">Chuuk from the ISS</a> · NASA and Time3000</figcaption>
+  </figure>
+</div>
+<section id="mission" class="block">
   <div><p class="label">Our mission</p><h2>Start with what families can use.</h2></div>
   <div><p>During two years of missionary service in Chuuk, Jacob learned Chuukese and got to know the communities that inspired this project. Chuuk Life Foundation began as an idea for getting useful supplies to families across the islands.</p><p>The team has organized two shipments of essential health supplies and continues to plan kits around what families can use.</p></div>
 </section>
-<section id="kits" class="kit-section">
-  <div class="shell">
-    <p class="label">Supply kits</p><h2>What could go in a kit?</h2>
-    <div class="cards">
-      <article><h3>Hygiene</h3><p>Soap, a toothbrush, and shampoo for everyday use.</p></article>
-      <article><h3>School supplies</h3><p>A backpack to carry school materials and double as a container for the kit.</p></article>
-      <article><h3>Lighting</h3><p>A portable lantern for households that could use a backup light source.</p></article>
-    </div>
-  </div>
-</section>
+<div class="block" id="kits">
+  <h2>Planning a supply kit</h2>
+  <ol class="steps">
+    <li>Ask families or local contacts which items would be most useful.</li>
+    <li>Make a packing list based on those priorities.
+      <ul><li>Hygiene basics such as soap, toothbrushes, and shampoo.</li><li>A backpack to carry supplies.</li><li>A portable lantern if there’s room in the budget.</li></ul>
+    </li>
+    <li>Compare the total cost and estimated weight before ordering supplies.</li>
+  </ol>
+  <a href="planner.html">Open the interactive kit planner</a>
+</div>
+<div class="block" id="jokes"><h2>Chuuk Lagoon joke generator</h2><p>Get a quick joke about the lagoon, island travel, or packing supply kits.</p><a href="jokes.html">Open the joke generator</a></div><div class="block" id="video">
+  <h2>A closer look at Chuuk Lagoon</h2>
+  <iframe class="video" src="https://www.youtube-nocookie.com/embed/BHy8YoTwotY" title="Diving into WWII History in Chuuk Lagoon" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  <p><a href="https://www.youtube.com/watch?v=BHy8YoTwotY">Watch on YouTube</a> · Birds of the Air Travel</p>
+</div>
+<div class="block" id="tableau">
+  <h2>Explore ocean plastic data</h2>
+  <p>Use the interactive view to explore plastic waste in the ocean. The dashboard covers a broader region beyond Chuuk.</p>
+  <iframe class="tableau" src="https://public.tableau.com/views/Plasticwasteintheocean/Dashboard1?:showVizHome=no&amp;:embed=yes&amp;:tabs=no" title="Plastic waste in the ocean — interactive Tableau dashboard" loading="lazy" allowfullscreen></iframe>
+  <p><a href="https://public.tableau.com/app/profile/open.development.mekong/viz/Plasticwasteintheocean/Dashboard1">Open the dashboard on Tableau Public</a> · Open Development Mekong</p>
+</div>
 </main>
-<footer class="shell bar"><span>Chuuk Life Foundation · Student service project</span><a href="#top">Back to top</a></footer>
+<footer><span>Chuuk Life Foundation</span><a href="#top">Back to top</a></footer>
 </body>
 </html>
 
