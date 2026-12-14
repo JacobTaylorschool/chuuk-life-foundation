@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuuk Supply Kit Planner</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf5ef;color:#17382f;font:1rem/1.6 system-ui,sans-serif}
+main,header{width:min(1040px,calc(100% - 2rem));margin:auto}
+header{padding:1.2rem 0}
+a{color:#145845;text-underline-offset:.2em}
+h1,h2{font:500 2rem/1.1 Georgia,serif;margin:.15em 0 .5em}
+h1{font-size:clamp(2.7rem,7vw,5rem);letter-spacing:-.055em}
+p{margin:.45rem 0 .9rem}
+.layout{display:grid;grid-template-columns:1.35fr 1fr;gap:1rem;margin:1.5rem 0 3rem;align-items:start}
+.panel{background:white;border:1px solid #cbded2;border-radius:.85rem;padding:clamp(1rem,3vw,2rem)}
+.summary{background:#123f34;color:white}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+label{font-weight:650}
+input[type=number]{width:100%;padding:.55rem;border:1px solid #8aa79b;border-radius:.3rem;font:inherit;color:inherit}
+input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:#1a654f}
+fieldset{border:0;padding:0;margin:1.4rem 0}
+legend{font-weight:800;padding:0}
+.item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem;border-bottom:1px solid #e1ebe4;padding:.65rem 0}
+.item small{color:#415d51;text-align:right}
+button{background:#e0f0d7;color:#17382f;border:1px solid #a7bfa9;border-radius:.4rem;font:inherit;font-weight:750;padding:.55rem .8rem;cursor:pointer}
+button:hover{background:#cce7be}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ac6f21;outline-offset:3px}
+dl{margin:0}
+dl div{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;border-bottom:1px solid #6b9483;padding:.65rem 0}
+dd{margin:0;font-weight:750;text-align:right}
+#feedback{background:#e0f0d7;color:#17382f;border-radius:.35rem;padding:.7rem;margin:1rem 0 0}
+#feedback[data-over=true]{background:#ffe0a9}
+.note{color:#426154}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><a href="scratch.html">Back to Chuuk field notes</a></header>
+<main>
+<h1>Chuuk supply kit planner</h1>
+<p>Choose supplies, then compare your plan against a budget and a shipment weight limit.</p>
+<div class="layout">
+<form class="panel" id="plan">
+  <h2>Build your kit</h2>
+  <div class="fields">
+    <label>Budget ($)<input name="budget" type="number" min="0" max="100000" step=".01" value="100" required></label>
+    <label>Families<input name="families" type="number" min="1" max="1000" step="1" value="10" required></label>
+    <label>Weight limit (kg)<input name="limit" type="number" min=".01" max="10000" step=".01" value="8" required></label>
+  </div>
+  <fieldset><legend>Items per family</legend><div id="items"></div></fieldset>
+  <button type="reset">Reset example</button>
+  <p class="note">Costs and weights are sample estimates. Allow extra capacity for packaging and shipping fees.</p>
+</form>
+<section class="panel summary" aria-labelledby="summary-title">
+  <h2 id="summary-title">Shipment estimate</h2>
+  <div aria-live="polite" aria-atomic="true">
+    <dl>
+      <div><dt>Cost per kit</dt><dd id="unit">—</dd></div>
+      <div><dt>Supply cost</dt><dd id="cost">—</dd></div>
+      <div><dt>Supply weight</dt><dd id="weight">—</dd></div>
+      <div><dt>Kits within both limits</dt><dd id="capacity">—</dd></div>
+    </dl>
+    <p id="feedback"></p>
+  </div>
+</section>
+</div>
+</main>
+<script>
+const supplies = [
+  { name: 'Bar soap', cents: 125, grams: 110, selected: true },
+  { name: 'Toothbrush', cents: 100, grams: 25, selected: true },
+  { name: 'Travel shampoo', cents: 175, grams: 100, selected: true },
+  { name: 'Backpack', cents: 550, grams: 350, selected: true },
+  { name: 'Portable lantern', cents: 650, grams: 230, selected: false }
+];
+const plan = document.querySelector('#plan');
+const items = document.querySelector('#items');
+const feedback = document.querySelector('#feedback');
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const kilograms = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
+
+supplies.forEach((supply, index) => {
+  const row = document.createElement('label');
+  row.className = 'item';
+  const choice = document.createElement('input');
+  choice.type = 'checkbox';
+  choice.name = 'supplies';
+  choice.value = index;
+  choice.defaultChecked = supply.selected;
+  const name = document.createElement('span');
+  name.textContent = supply.name;
+  const estimate = document.createElement('small');
+  estimate.textContent = dollars.format(supply.cents / 100) + ' · ' + supply.grams + ' g';
+  row.append(choice, name, estimate);
+  items.append(row);
+});
+
+function render({ unit = '—', cost = '—', weight = '—', capacity = '—', message, over = false }) {
+  for (const [id, value] of Object.entries({ unit, cost, weight, capacity })) {
+    document.getElementById(id).textContent = value;
+  }
+  feedback.textContent = message;
+  feedback.dataset.over = over;
+}
+
+function updateEstimate() {
+  if (!plan.matches(':valid')) {
+    render({ message: 'Enter a valid budget, family count, and weight limit.', over: true });
+    return;
+  }
+  const data = new FormData(plan);
+  const chosen = data.getAll('supplies').map(index => supplies[index]);
+  if (!chosen.length) {
+    render({ message: 'Choose at least one supply to estimate your shipment.' });
+    return;
+  }
+  const budget = Math.round(Number(data.get('budget')) * 100);
+  const families = Number(data.get('families'));
+  const weightLimit = Math.round(Number(data.get('limit')) * 1000);
+  const unitCost = chosen.reduce((sum, item) => sum + item.cents, 0);
+  const unitWeight = chosen.reduce((sum, item) => sum + item.grams, 0);
+  const capacity = Math.min(Math.floor(budget / unitCost), Math.floor(weightLimit / unitWeight));
+  const overBudget = families * unitCost > budget;
+  const overWeight = families * unitWeight > weightLimit;
+  const constraints = [overBudget && 'the budget', overWeight && 'the weight limit'].filter(Boolean);
+  render({
+    unit: dollars.format(unitCost / 100),
+    cost: dollars.format(unitCost * families / 100),
+    weight: kilograms.format(unitWeight * families / 1000) + ' kg',
+    capacity: String(capacity),
+    message: constraints.length
+      ? 'This plan exceeds ' + constraints.join(' and ') + '. Adjust the items, family count, or limits.'
+      : 'This plan fits both limits for ' + families + (families === 1 ? ' family.' : ' families.'),
+    over: constraints.length > 0
+  });
+}
+
+plan.addEventListener('input', updateEstimate);
+plan.addEventListener('reset', () => setTimeout(updateEstimate, 0));
+updateEstimate();
+</script>
+</body>
+</html>
