@@ -27,3 +27,7 @@ iframe{display:block;width:100%;border:1px solid #cadfde;border-radius:.5rem}
 footer{padding:1rem 0 2rem}
 @media(max-width:690px){.intro{grid-template-columns:1fr;gap:1.2rem}.tableau{height:630px}}
 
+/* The scratch page reads as an article within the Foundation site. */
+.intro{background:#fff;color:#173536;border:1px solid #cadfde}
+.intro .eyebrow,.intro figcaption a{color:#075951}
+.intro h1{font-size:clamp(2.5rem,5.7vw,4.3rem)}

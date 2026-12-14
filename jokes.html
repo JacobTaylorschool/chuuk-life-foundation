@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chuuk Lagoon Joke Generator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eaf4f5;color:#173536;font:1rem/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:1.5rem 1rem 4rem}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;margin-bottom:2rem}
+a{color:#075951;text-underline-offset:.2em}
+h1{font:500 clamp(2.35rem,7vw,4.25rem)/1.05 Georgia,serif;margin:.35em 0}
+.card{padding:clamp(1.25rem,6vw,2.5rem);background:#fff;border:1px solid #cadfde;border-radius:1rem}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem}
+button,select{font:inherit;padding:.6rem .9rem;border-radius:.4rem}
+button{background:#16594e;color:white;border:1px solid #16594e;cursor:pointer;font-weight:700}
+select{color:inherit;background:white;border:1px solid #62877d}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #ad721b;outline-offset:3px}
+.joke{margin-top:1.25rem;padding:1rem;background:#edf5ef;border-radius:.5rem;min-height:8rem}
+.joke p{margin:.25rem 0}
+#setup{font-weight:750}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Site navigation"><a href="index.html">Home</a><a href="scratch.html">What is Chuuk?</a></nav>
+<div class="card">
+<h1>Chuuk Lagoon joke generator</h1>
+<p>Pick a topic or mix them all together.</p>
+<div class="controls">
+<label for="category">Topic</label>
+<select id="category"><option value="all">All topics</option><option value="lagoon">Lagoon life</option><option value="travel">Island travel</option><option value="kits">Supply kits</option></select>
+<button id="next" type="button">Tell me a joke</button>
+</div>
+<div class="joke" aria-live="polite" aria-atomic="true">
+<p id="setup">Ready when you are.</p>
+<p id="answer"></p>
+</div>
+</div>
+</main>
+<script>
+const jokes = [
+  ['lagoon', 'Why did the fish in Chuuk Lagoon leave the group chat?', 'Too many people fishing for compliments.'],
+  ['lagoon', 'Why did the reef fish bring a notebook?', 'It wanted to take notes in school.'],
+  ['lagoon', 'What did the diver say when asked how the lagoon was?', 'I could go into depth.'],
+  ['travel', 'Why did the paddle get invited on every boat trip?', 'It always pulled its weight.'],
+  ['travel', 'Why did the boat give excellent directions?', 'It never left anyone adrift.'],
+  ['travel', 'What did the suitcase say when it finally reached Chuuk?', 'I could use a little unpacking after that.'],
+  ['kits', 'Why did the toothbrush volunteer to pack kits?', 'It wanted to brush up on its teamwork.'],
+  ['kits', 'Why did the lantern get put in charge of the packing list?', 'It had the brightest ideas.'],
+  ['kits', 'Why did the bar of soap leave the packing table early?', 'It slipped out.']
+];
+const topic = document.querySelector('#category');
+const setup = document.querySelector('#setup');
+const answer = document.querySelector('#answer');
+const seen = new Set();
+let lastJoke;
+
+function tellJoke() {
+  const matching = jokes.filter(joke => topic.value === 'all' || joke[0] === topic.value);
+  let available = matching.filter(joke => !seen.has(joke));
+  if (!available.length) {
+    matching.forEach(joke => seen.delete(joke));
+    available = matching.filter(joke => joke !== lastJoke);
+  }
+  const joke = available[Math.floor(Math.random() * available.length)];
+  seen.add(joke);
+  lastJoke = joke;
+  setup.textContent = joke[1];
+  answer.textContent = joke[2];
+}
+
+document.querySelector('#next').addEventListener('click', tellJoke);
+topic.addEventListener('change', tellJoke);
+</script>
+</body>
+</html>
